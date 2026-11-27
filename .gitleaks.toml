@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "gravwell-secret"
+description = "Gravwell secret in a config file"
+regex = '''(?i)(Ingest-Secret|Ingest-Auth|Control-Auth|Search-Agent-Auth)\s*=\s*"?([^"\s]+)'''
+secretGroup = 2
+
+[allowlist]
+regexes = ['''REPLACE_ME''']
