@@ -14,3 +14,14 @@ A Proxmox home lab running Gravwell, a local LLM on a Tesla P100, and Go tools t
 
 ## Security note
 Secrets, license files, internal IPs, MAC addresses and personal device names are scrubbed before commit. Configs are committed as .example files.
+
+## Posts
+
+| Date | Post | Covers |
+| --- | --- | --- |
+| 2026-12-01 | [Rebuilding my home lab from bare metal, with backups first this time](posts/2026-12-01-rebuilding-from-scratch.md) · [LinkedIn](https://lnkd.in/p/gaSq5V-q) | Phase 0: RAID layout, storage, backups |
+
+## Docs
+
+- [Host rebuild notes](docs/rebuild.md): disk layout, storage, backup schedule, pre-install checklist
+
