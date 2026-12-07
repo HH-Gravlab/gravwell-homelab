@@ -1,0 +1,13 @@
+[Unit]
+Description=Create NVIDIA device nodes for LXC
+After=systemd-modules-load.service
+Before=pve-guests.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi -L
+ExecStart=/usr/bin/nvidia-modprobe -c0 -u
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

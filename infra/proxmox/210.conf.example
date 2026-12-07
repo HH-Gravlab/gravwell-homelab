@@ -1,0 +1,15 @@
+arch: amd64
+cores: 8
+dev0: /dev/nvidia0,mode=0666
+dev1: /dev/nvidiactl,mode=0666
+dev2: /dev/nvidia-uvm,mode=0666
+dev3: /dev/nvidia-uvm-tools,mode=0666
+features: nesting=1,keyctl=1
+hostname: ai
+memory: 32768
+meta: ctime=1796665958,rtime=1796665958579,uid=ogfe6b5jb7b4ktyoki7s
+onboot: 1
+ostype: ubuntu
+rootfs: local-lvm:vm-210-disk-0,size=150G
+swap: 0
+unprivileged: 1
