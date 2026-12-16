@@ -16,3 +16,6 @@ rxdraft
 logscrub
 .DS_Store
 Thumbs.db
+_drafts/
+local-hostnames.txt
+bin/
