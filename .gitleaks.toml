@@ -13,9 +13,13 @@ regexes = ['''REPLACE_ME''']
 [[rules]]
 id = "gemini-api-key"
 description = "Gemini API key"
-regex = '''(?i)(AIza[0-9A-Za-z\-_]{35}|GEMINI_API_KEY\s*=\s*"?(?!REPLACE_ME|your[-_])[^"\s]{20,})'''
+regex = '''(?i)(AIza[0-9A-Za-z\-_]{35}|GEMINI_API_KEY\s*=\s*"?[^"\s]{20,})'''
+[[rules.allowlists]]
+stopwords = ["REPLACE_ME", "your-key", "your_key"]
 
 [[rules]]
 id = "proxmox-api-token"
 description = "Proxmox API token"
-regex = '''(?i)PVEAPIToken=(?!REPLACE_ME|user@pve!token=)[^"\s]{16,}'''
+regex = '''(?i)PVEAPIToken=[^"\s]{16,}'''
+[[rules.allowlists]]
+stopwords = ["REPLACE_ME", "user@pve!token="]
