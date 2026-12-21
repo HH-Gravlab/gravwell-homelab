@@ -1,0 +1,6 @@
+[Storage-Well "network"]
+    Location=/opt/gravwell/storage/network
+    Tags=unifi*
+[Storage-Well "pve"]
+    Location=/opt/gravwell/storage/pve
+    Tags=pve*

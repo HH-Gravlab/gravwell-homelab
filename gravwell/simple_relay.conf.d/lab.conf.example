@@ -1,0 +1,15 @@
+[Listener "linux-syslog"]
+    Bind-String="tcp://0.0.0.0:601"
+    Reader-Type=rfc5424
+    Tag-Name=syslog
+    Keep-Priority=true
+[Listener "unifi-cef"]
+    Bind-String="udp://0.0.0.0:5514"
+    Reader-Type=rfc5424
+    Tag-Name=unifi-cef
+    Assume-Local-Timezone=true
+[Listener "unifi-fw"]
+    Bind-String="udp://0.0.0.0:5515"
+    Reader-Type=rfc5424
+    Tag-Name=unifi-fw
+    Assume-Local-Timezone=true
