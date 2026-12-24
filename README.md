@@ -15,7 +15,7 @@ A Proxmox home lab running Gravwell CE Advanced, a hybrid AI stack (Tesla P100 l
 - [x] Host rebuilt on Proxmox VE 9.2 with RAID 1/5 + scheduled backups (`docs/rebuild.md`)
 - [x] Tesla P100 GPU passed into unprivileged LXC container (`infra/proxmox/`, `docs/decisions/001-lxc-vs-vm-gpu.md`)
 - [x] Local LLM + Gravwell RAG evaluation & pivot to Hybrid AI (`ai/rag-eval/`, `docs/decisions/002-hybrid-ai-architecture.md`)
-- [ ] Gravwell CE Advanced ingesting Proxmox syslog, UniFi CEF, and firewall logs (`gravwell/`)
+- [x] Gravwell CE Advanced ingesting Proxmox syslog, UniFi CEF, and firewall logs (`gravwell/`)
 - [ ] `logscrub`, RE2 auto-extractors with Go tests, CI, and Network dashboard (`go/extractors/`, `gravwell/extractors/`)
 - [ ] Custom Go ingester (`pve-ingester`), Operations dashboard, and Flow Alert #1 (`go/cmd/pve-ingester/`)
 - [ ] Break-fix scenarios with verified Gravwell Flows alerts (`breakfix/`, `gravwell/alerts/`)

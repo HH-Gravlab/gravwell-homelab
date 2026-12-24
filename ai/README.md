@@ -18,3 +18,10 @@
 ## Evaluations
 - `rag-eval/gravwell-model-evaluation.md` — 12-question / 24-point Gravwell benchmark (local bare vs. local RAG vs. Neon vs. Opus 5.5)
 
+
+## Gravwell Logbot Notes (C10)
+- **Endpoint & Model:** Pointed Gravwell's `[AI]` block (`Third-Party-Provider=true`) at Ollama on LXC `210` (`http://10.0.10.21:11434`, `Model="qwen3:14b"`).
+- **Connectivity & Compatibility:** Verified via `curl /v1/models/qwen3:14b` and confirmed incoming requests in `journalctl -u ollama` on container `210` with zero data leaving the LAN. No compatibility issues during basic chat/summarization."
+- **Latency:** First response took ~60 seconds while the model loaded into the P100's 16 GB VRAM; follow-up prompts took ~20 seconds.
+- **Raw-Log Summarization Quality:** Tested on `tag=unifi-cef | limit 10` (and `tag=syslog | limit 10`). `qwen3:14b` accurately summarized the high-level events, reinforcing the hybrid boundary: useful for private, quick raw local triage, and Gemini Neon for larger scrubbed query and alert authoring.
+

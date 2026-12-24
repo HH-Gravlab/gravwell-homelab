@@ -1,0 +1,5 @@
+[AI]
+Enable=true
+Third-Party-Provider=true
+AI-Server-URL="http://10.0.10.21:11434"
+Model="qwen3:14b"
