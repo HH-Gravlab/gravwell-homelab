@@ -302,3 +302,79 @@ func TestSyslogPvedaemonExtractorSamples(t *testing.T) {
 
 	t.Logf("matched %d syslog sample lines (%d pvedaemon)", totalLines, pveCount)
 }
+
+func TestUnifiCefMultiWordHost(t *testing.T) {
+	type extraction struct {
+		Name   string `toml:"name"`
+		Params string `toml:"params"`
+	}
+	type extractorFile struct {
+		Extraction []extraction `toml:"extraction"`
+	}
+
+	var cfg extractorFile
+	path := filepath.Join("..", "..", "gravwell", "extractors", "unifi-cef.toml")
+	if _, err := toml.DecodeFile(path, &cfg); err != nil {
+		t.Fatalf("decode %s: %v", path, err)
+	}
+	if len(cfg.Extraction) == 0 {
+		t.Fatalf("expected at least one [[extraction]] block in %s", path)
+	}
+
+	re, err := regexp.Compile(cfg.Extraction[0].Params)
+	if err != nil {
+		t.Fatalf("compile unifi-cef regex: %v", err)
+	}
+
+	cases := []struct {
+		name string
+		line string
+		want map[string]string
+	}{
+		{
+			name: "security event with multi-word UNIFIhost",
+			line: "Dec 28 18:14:19 Cloud-Gateway-Ultra CEF:0|Ubiquiti|UniFi Network|11.1.65|201|Threat Detected and Blocked|7|UNIFIcategory=Security UNIFIhost=Cloud Gateway Ultra proto=UDP spt=443 dpt=49511 act=blocked app=Other UNIFIrisk=medium UNIFIpolicyName=CINS Army Reputation List UNIFIpolicyType=IDS/IPS UNIFIdirection=incoming deviceInboundInterface=Internet 1 deviceOutboundInterface=Default UNIFIdeviceMac=02:00:00:00:00:01 UNIFIdeviceName=Cloud Gateway Ultra UNIFIdeviceModel=UCG-Ultra UNIFIdeviceIp=192.0.2.1 UNIFIdeviceVersion=6.0.19 src=203.0.113.1 UNIFIsrcZone=External UNIFIsrcRegion=US UNIFIdstClientAlias=host-5 UNIFIdstClientHostname=host-4 UNIFIdstClientMac=02:00:00:00:00:02 UNIFIdstClientModel=Apple host-4 15 Pro Max UNIFIdstZone=Internal UNIFItotalBytes=2569 UNIFItotalPackets=3 UNIFIpacketsReceived=1 UNIFIpacketsSent=2 UNIFIbytesReceived=85 UNIFIbytesSent=2484 UNIFIflowCount=1 UNIFIflowId=null UNIFIflowStartTime=Dec 28, 2026 at 6:11:34.769 PM UNIFIipsSessionId=1898900533453587 UNIFIipsSignature=ET CINS Active Threat Intelligence Poor Reputation IP group 183 UNIFIipsSignatureId=2403482 UNIFIutcTime=2026-12-29T01:14:19.906Z msg=A network intrusion attempt from 203.0.113.1 to host-5 has been detected and blocked.",
+			want: map[string]string{
+				"unifi_host":  "Cloud Gateway Ultra",
+				"category":    "Security",
+				"action":      "blocked",
+				"policy_name": "CINS Army Reputation List",
+				"src_ip":      "203.0.113.1",
+				"dst_port":    "49511",
+				"dst_client":  "host-5",
+			},
+		},
+		{
+			name: "wifi client event with multi-word UNIFIhost",
+			line: "Dec 28 18:20:00 Cloud-Gateway-Ultra CEF:0|Ubiquiti|UniFi Network|11.1.65|400|WiFi Client Connected|2|UNIFIcategory=Client Devices UNIFIhost=Cloud Gateway Ultra UNIFIconnectedToDeviceName=Office AP UNIFIconnectedToDeviceIp=192.0.2.10 UNIFIconnectedToDeviceMac=02:00:00:00:00:0a UNIFIconnectedToDeviceModel=U6-Pro UNIFIconnectedToDeviceVersion=6.6.77 UNIFIclientAlias=host-5 UNIFIclientHostname=host-4 UNIFIclientIp=192.0.2.50 UNIFIclientMac=02:00:00:00:00:02 UNIFIwifiChannel=36 UNIFIwifiChannelWidth=80 UNIFIwifiName=LabWiFi UNIFIwifiBand=5GHz UNIFIWiFiRssi=-58 UNIFInetworkName=Default UNIFInetworkSubnet=192.0.2.0/24 UNIFInetworkVlan=1 UNIFIutcTime=2026-12-29T01:20:00.000Z msg=host-5 connected to LabWiFi.",
+			want: map[string]string{
+				"unifi_host":   "Cloud Gateway Ultra",
+				"category":     "Client Devices",
+				"client_alias": "host-5",
+				"client_ip":    "192.0.2.50",
+				"ssid":         "LabWiFi",
+			},
+		},
+	}
+
+	names := re.SubexpNames()
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			match := re.FindStringSubmatch(tc.line)
+			if match == nil {
+				t.Fatalf("regex did not match line: %s", tc.line)
+			}
+			got := make(map[string]string, len(names))
+			for i, name := range names {
+				if name != "" {
+					got[name] = match[i]
+				}
+			}
+			for k, wantVal := range tc.want {
+				if got[k] != wantVal {
+					t.Errorf("field %q = %q, want %q", k, got[k], wantVal)
+				}
+			}
+		})
+	}
+}

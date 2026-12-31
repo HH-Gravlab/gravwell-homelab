@@ -1,0 +1,140 @@
+{
+    "_tag": "Dashboard",
+    "id": "81732413618298",
+    "globalID": "19d870f8-ad77-4a5d-ad7b-d9270eb6f68a",
+    "userID": "1",
+    "groupIDs": [],
+    "isGlobal": false,
+    "name": "Network & Firewall",
+    "description": "UniFi CEF security blocks, client activity, and top internal hosts",
+    "labels": [],
+    "creationDate": "2026-12-31T21:25:36.351Z",
+    "lastUpdateDate": "2026-12-31T21:31:26.155Z",
+    "lastMainUpdateDate": "2026-12-31T21:31:26.155Z",
+    "version": {
+        "major": 2,
+        "minor": 0,
+        "patch": 0
+    },
+    "updateOnZoom": false,
+    "gridOptions": {
+        "gutter": null,
+        "margin": null,
+        "borderRadius": null,
+        "borderWidth": null
+    },
+    "liveUpdate": {
+        "enabled": false
+    },
+    "timeframe": {
+        "durationString": null,
+        "timeframe": "P7DT",
+        "timezone": null,
+        "start": null,
+        "end": null
+    },
+    "tiles": [
+        {
+            "id": "17987524138130",
+            "title": "Blocked Traffic Over Time",
+            "hideZoom": true,
+            "searchIndex": 0,
+            "renderer": "lineChart",
+            "rendererOptions": {},
+            "dimensions": {
+                "columns": 4,
+                "rows": 4
+            },
+            "position": {
+                "x": 0,
+                "y": 0
+            }
+        },
+        {
+            "id": "17987524769561",
+            "title": "Top Blocked Destinations & Ports",
+            "hideZoom": true,
+            "searchIndex": 1,
+            "renderer": "table",
+            "rendererOptions": {},
+            "dimensions": {
+                "columns": 4,
+                "rows": 4
+            },
+            "position": {
+                "x": 4,
+                "y": 0
+            }
+        },
+        {
+            "id": "17987525354232",
+            "title": "UniFi Client Connects / Disconnects",
+            "hideZoom": true,
+            "searchIndex": 2,
+            "renderer": "lineChart",
+            "rendererOptions": {},
+            "dimensions": {
+                "columns": 4,
+                "rows": 4
+            },
+            "position": {
+                "x": 0,
+                "y": 4
+            }
+        },
+        {
+            "id": "17987525834793",
+            "title": "Top Talking Internal Hosts",
+            "hideZoom": true,
+            "searchIndex": 3,
+            "renderer": "table",
+            "rendererOptions": {},
+            "dimensions": {
+                "columns": 4,
+                "rows": 4
+            },
+            "position": {
+                "x": 4,
+                "y": 4
+            }
+        }
+    ],
+    "searches": [
+        {
+            "name": "Search 1",
+            "timeframeOverride": null,
+            "cachedSearchID": null,
+            "variablePreviewValue": null,
+            "color": null,
+            "type": "query",
+            "query": "tag=unifi-cef ax action==\"blocked\" policy_name | count by policy_name | chart count by policy_name"
+        },
+        {
+            "name": "Search 2",
+            "timeframeOverride": null,
+            "cachedSearchID": null,
+            "variablePreviewValue": null,
+            "color": null,
+            "type": "query",
+            "query": "tag=unifi-cef ax action==\"blocked\" dst_ip dst_client dst_port proto\n| eval destination = \"unknown\"; if (has(dst_ip)) { if (dst_ip != \"\") { destination = dst_ip; } } if (destination == \"unknown\") { if (has(dst_client)) { if (dst_client != \"\") { destination = dst_client; } } } port = \"n/a\"; if (has(dst_port)) { if (dst_port != \"\") { port = dst_port; } }\n| count by destination port proto\n| sort by count desc\n| limit 15\n| table -nt destination port proto count"
+        },
+        {
+            "name": "Search 3",
+            "timeframeOverride": null,
+            "cachedSearchID": null,
+            "variablePreviewValue": null,
+            "color": null,
+            "type": "query",
+            "query": "tag=unifi-cef ax category==\"Client Devices\" sig_id event_name\n| eval in(sig_id, \"400\", \"401\", \"403\", \"404\")\n| count by event_name\n| chart count by event_name"
+        },
+        {
+            "name": "Search 4",
+            "timeframeOverride": null,
+            "cachedSearchID": null,
+            "variablePreviewValue": null,
+            "color": null,
+            "type": "query",
+            "query": "tag=unifi-cef ax src_ip client_ip\n| eval host_ip = \"\"; if (has(src_ip)) { if (src_ip != \"\") { host_ip = src_ip; } } if (host_ip == \"\") { if (has(client_ip)) { if (client_ip != \"\") { host_ip = client_ip; } } }\n| ip host_ip ~ PRIVATE\n| count by host_ip\n| sort by count desc\n| limit 15\n| table -nt host_ip count"
+        }
+    ]
+}
