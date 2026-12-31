@@ -1,0 +1,11 @@
+<30>1 2026-12-24T11:52:19.953767-07:00 pve pvedaemon 968377 - -  <host-33@pam> end task UPID:pve:001F30FE:08C13090:6B2D5D00:vncproxy:210:host-33@pam: OK
+<30>1 2026-12-24T11:52:17.737000-07:00 pve pvedaemon 968377 - -  <host-33@pam> successful auth for user 'host-33@pam'
+<30>1 2026-12-24T11:09:23.819504-07:00 pve pvedaemon 968639 - -  <host-33@pam> successful auth for user 'host-33@pam'
+<30>1 2026-12-24T10:57:20.483185-07:00 pve pvedaemon 1562 - -  <host-33@pam> successful auth for user 'host-33@pam'
+<30>1 2026-12-24T10:57:20.411925-07:00 pve pvedaemon 968377 - -  <host-33@pam> starting task UPID:pve:001F30FE:08C13090:6B2D5D00:vncproxy:210:host-33@pam:
+<30>1 2026-12-24T10:57:20.411573-07:00 pve pvedaemon 2044158 - -  starting lxc termproxy UPID:pve:001F30FE:08C13090:6B2D5D00:vncproxy:210:host-33@pam:
+<30>1 2026-12-24T10:57:18.329273-07:00 pve pvedaemon 1562 - -  <host-33@pam> end task UPID:pve:001F2AF1:08C0A601:6B2D5B9D:vncproxy:220:host-33@pam: OK
+<27>1 2026-12-24T10:51:26.883455-07:00 pve pvedaemon 968377 - -  VM 220 qga command failed - VM 220 qga command 'guest-ping' failed - got timeout
+<30>1 2026-12-24T10:51:25.697362-07:00 pve pvedaemon 1562 - -  <host-33@pam> starting task UPID:pve:001F2AF1:08C0A601:6B2D5B9D:vncproxy:220:host-33@pam:
+<30>1 2026-12-24T10:51:25.697034-07:00 pve pvedaemon 2042609 - -  starting vnc proxy UPID:pve:001F2AF1:08C0A601:6B2D5B9D:vncproxy:220:host-33@pam:
+<30>1 2026-12-24T10:51:10.857221-07:00 pve pvedaemon 1562 - -  <host-33@pam> successful auth for user 'host-33@pam'

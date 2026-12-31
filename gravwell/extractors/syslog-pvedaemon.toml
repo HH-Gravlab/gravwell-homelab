@@ -1,0 +1,7 @@
+[[extraction]]
+  name = "syslog-pvedaemon"
+  desc = "RFC 5424 syslog with Proxmox pvedaemon task, auth, and QGA fields"
+  module = "regex"
+  params = "^<(?P<pri>\\d+)>\\d+\\s+(?P<ts>\\S+)\\s+(?P<host>\\S+)\\s+(?P<app>\\S+)\\s+(?P<pid>\\S+)\\s+\\S+\\s+\\S+\\s+(?P<msg>(?:<(?P<pve_user>[^>]+)>\\s+)?(?:(?P<pve_action>starting task|end task|starting [a-z]+ [a-z]+)\\s+(?P<upid>UPID:[^:]+:[^:]+:[^:]+:[^:]+:(?P<task_type>[^:]+):(?P<vmid>[^:]*):(?P<task_user>[^:]+):)(?:\\s+(?P<task_status>.+))?|(?P<auth_result>successful auth|authentication failure).*|VM\\s+(?P<qga_vmid>\\d+)\\s+(?P<vm_error>.+)|.+))"
+  tag = ""
+  tags = ["syslog"]
